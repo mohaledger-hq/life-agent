@@ -461,7 +461,7 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go)})();
 --side:#08090B;--side2:#08090B;--sideInk:#F1F4F8;--sideMuted:#A1A9B5;--sideLine:#20242B;--sideHover:#171B21;--sideOn:#14273F;--navOn:#F1F4F8;
 --red:#F97066;--redSoft:#2A1615;--redLine:#55241F;--amber:#F2B866;--amberSoft:#241B0E;--amberLine:#4A3819;--amberInk:#F6D9AE;--amberDot:#F2B866;--green:#5FD49A;--greenSoft:#0F2019;--greenLine:#1F4433;--greenDot:#5FD49A;--gold:#C98500;
 --need:#F2B866;--onNeed:#241500;--violet:#4D9FFF;--violetSoft:#14273F;
---tglow:radial-gradient(85% 175% at 100% 0%,rgba(116,184,153,.26),rgba(116,184,153,0) 74%),radial-gradient(65% 155% at 0% 100%,rgba(88,150,122,.24),rgba(88,150,122,0) 74%),#17271F;--tglowLine:#345044;--tglowSub:#B4CDC1;
+--tglow:radial-gradient(72% 165% at 100% 0%,rgba(104,176,144,.12),rgba(104,176,144,0) 72%),radial-gradient(52% 145% at 0% 100%,rgba(70,140,110,.09),rgba(70,140,110,0) 72%),#0D1211;--tglowLine:#345044;--tglowSub:#B4CDC1;
 --glow:radial-gradient(75% 170% at 100% 0%,rgba(77,159,255,.34),rgba(77,159,255,0) 70%),radial-gradient(55% 150% at 0% 100%,rgba(41,98,190,.30),rgba(41,98,190,0) 70%),#0B1728;--glowLine:#24466F;--glowSub:#A9C4E6;
 --wash:linear-gradient(180deg,rgba(77,159,255,.07),rgba(77,159,255,0) 60%);--exp:#1A1611;--expT:#F2B866;--expS:#C2B49E;--bar:linear-gradient(#4D9FFF,rgba(77,159,255,.28));--empty:#20242B;
 --pp:#3D8BE8;--pc:#7FDDA0;--pt:#C98500;--xw:#4A6FA5;--xt:#C98500;--xp:#5FD49A;--tg:#5FD49A;--onG:#04150D;--dayBg:rgba(255,255,255,.03);--dayOn:rgba(77,159,255,.16);--scroll:#2F3641;
@@ -775,6 +775,23 @@ section[aria-label^="Your"][aria-label$="tax"]{background:var(--tglow)!important
 .pface.in::after{content:'';position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:#22B573;border:2px solid var(--panel);animation:pfIn 2.4s ease-out infinite}@keyframes pfIn{0%{box-shadow:0 0 0 0 rgba(34,181,115,.55)}70%,100%{box-shadow:0 0 0 7px rgba(34,181,115,0)}}@media (prefers-reduced-motion:reduce){.pface.in::after{animation:none}}
 /* A page that gets longer must not jump sideways when the scroll bar shows up */
 @media(min-width:821px){html:has(.w-root,.shell,.ag){scrollbar-gutter:stable}}
+
+/* The phone's More page: each page shows one thing worth opening it for */
+.p-bk{flex:none;width:36px;height:44px;margin:0 2px 0 -10px;display:inline-grid;place-items:center;color:var(--brand)}.p-ttl{display:flex;align-items:center;min-width:0}
+.mo-l{flex:1;min-height:0;overflow-y:auto;box-sizing:border-box;padding:0 16px 20px;display:grid;gap:12px;grid-auto-rows:minmax(150px,220px);align-content:start}
+.mo{box-sizing:border-box;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:16px 18px 18px;border:1px solid var(--glowLine,var(--brandLine));border-radius:var(--r);background:var(--wash,none),var(--panel);color:var(--ink);text-decoration:none}.mo:active{transform:scale(.99)}
+.mo-h{display:flex;align-items:center;gap:12px}.mo-h b{flex:1;font-size:17px;font-weight:600}.mo-i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--brandSoft);color:var(--brand)}.mo-go{color:var(--faint)}
+.mo-t{position:relative;z-index:1;display:grid;gap:4px}.mo-t small{font-size:14px;font-weight:500;color:var(--glowSub,var(--muted))}.mo-t strong{font-size:36px;font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.mo-bars{position:absolute;right:16px;bottom:18px;width:126px;height:74px;display:flex;align-items:flex-end;gap:4px;opacity:.85}.mo-bars i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(var(--brand),color-mix(in srgb,var(--brand) 22%,transparent));transform-origin:50% 100%;animation:moUp .7s cubic-bezier(.2,.8,.3,1) both}@keyframes moUp{from{transform:scaleY(0)}}
+.mo.tax{--ink:#fff;--faint:var(--tglowSub);background:var(--tglow);border-color:var(--tglowLine)}.mo.tax .mo-i{background:rgba(104,176,144,.16);color:#74C9A2}.mo.tax small{color:var(--tglowSub)}.mo.tax strong{color:#6FD3A6}
+.mo-ok{position:absolute;right:22px;bottom:22px;color:#6FD3A6}.mo-ok circle,.mo-ok path{stroke-dasharray:100;animation:moDraw .9s cubic-bezier(.4,0,.2,1) both}.mo-ok path{animation-delay:.45s;animation-duration:.45s}@keyframes moDraw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.mo.doc{border-color:var(--line)}.mo-t.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.mo.doc strong{font-size:22px;letter-spacing:-.02em}.mo.doc small{color:var(--brandInk,var(--brand))}
+.mo-bar{height:6px;border-radius:3px;background:var(--line3);overflow:hidden}.mo-bar i{display:block;height:100%;border-radius:3px;position:relative;overflow:hidden;background:var(--brand);transform-origin:0 50%;animation:moIn .9s cubic-bezier(.2,.8,.3,1) both}.mo-bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 15%,rgba(255,255,255,.55) 50%,transparent 85%) -90% 0/40% 100% no-repeat;animation:nyLight 2.800s ease-in-out infinite}@keyframes moIn{from{transform:scaleX(0)}}
+/* Net profit against the same day last month: press the percent to read why */
+.npw{position:relative}.np{position:absolute;right:24px;bottom:24px}.npw.ph .np{right:14px;bottom:16px}.np>button{min-height:32px;padding:4px 12px;border:0;border-radius:99px;background:var(--line2);color:var(--ink2);font:600 14px var(--font);font-variant-numeric:tabular-nums;cursor:pointer;position:relative}.np>button::after{content:"";position:absolute;inset:-8px}.np>button.up{background:rgba(62,207,142,.16);color:var(--green)}.np>button.down{background:rgba(255,255,255,.1);color:var(--ink)}.np>button:hover{filter:brightness(1.15)}
+.np-s{position:absolute;z-index:6;right:0;bottom:calc(100% + 8px);width:264px;box-sizing:border-box;padding:12px 14px;border:1px solid rgba(169,196,230,.28);border-radius:14px;background:#17243B;box-shadow:0 14px 36px rgba(0,0,0,.35);font-size:13.5px;line-height:1.45;color:#D5E1F3;text-align:left;transform-origin:100% 100%;animation:npIn .24s cubic-bezier(.32,.72,0,1) both}.np-s b{display:block;font-size:15px;font-weight:600;color:#fff}.np-s small{display:block;margin-bottom:6px;font-size:12.5px;color:#A9BDD9}.npw.ph .np-s{bottom:auto;top:calc(100% + 8px);transform-origin:100% 0}@keyframes npIn{from{opacity:0;transform:scale(.92)}}
+@media (prefers-reduced-motion:reduce){.mo *,.mo *::after,.np-s{animation:none!important}}
+section:has(.np-s){overflow:visible!important;position:relative;z-index:5}
 </style>
 <style>/* Every client, no matter the business. Not My Firm. */
 </style>
